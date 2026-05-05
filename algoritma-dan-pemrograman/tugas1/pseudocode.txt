@@ -1,0 +1,49 @@
+ALGORITMA: HITUNG_PENGHASILAN_KARYAWAN
+
+DEKLARASI
+    golongan    : Character
+    jam_lembur  : Integer
+    gaji_lembur, gaji_pokok, total_penghasilan : Real
+    presentrase_lembur: Real
+
+DESKRIPSI
+    // 1. Input Data
+    READ golongan
+    READ jam_lembur
+
+    // 2. Menentukan Gaji Berdasarkan golongan
+    SWITCH(golongan) 
+        CASE "A":
+            gaji_pokok <- 5.000.000
+        CASE "B":
+            gaji_pokok <- 6.500.000
+        CASE "C":
+            gaji_pokok <- 9.500.000
+        DEFAULT:
+            gaji_pokok <- 0
+            print("Golongan Tidak Valid!")
+    ENDSWITCH
+
+    // 3. Menentukan Presentrasi Lembur Berdasarkan Jam Lembur
+    IF(jam_lembur == 1) THEN
+        presentrase_lembur <- 30
+    ELSE IF(jam_lembur == 2) THEN
+        presentrase_lembur <- 32
+    ELSE IF(jam_lembur == 3) THEN
+        presentrase_lembur <- 34
+    ELSE IF(jam_lembur == 4) THEN
+        presentrase_lembur <- 36
+    ELSE IF(jam_lembur >= 5) THEN
+        presentrase_lembur <- 38
+    ELSE 
+        presentrase_lembur <- 0
+    ENDIF
+
+    // 4. Menghitung Gaji Lembur dan Total Penghasilan
+    gaji_lembur <- gaji_pokok * presentrase_lembur / 100
+    total_penghasilan <- gaji_pokok + gaji_lembur
+
+    // 5. Menampilkan Hasil
+    PRINT total_penghasilan
+
+SELESAI
